@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>خدمتي DZ | دليل الخدمات المحلية</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#292929;--gold:#c9a85b;--gold2:#ead49a;--text:#f5f5f5;--muted:#b8b8b8;--line:#3a3426}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:24px 18px 20px;background:radial-gradient(circle at 50% -20%,#3a3324 0,#1b1a17 45%,#101010 78%);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px}
+h1{font-size:27px;margin:0;color:var(--gold2)}.sub{color:var(--muted);margin:5px 0 0;font-size:14px}.tag{font-size:11px;color:var(--gold);border:1px solid #58745e;padding:6px 9px;border-radius:20px}
+main{padding:18px;max-width:760px;margin:auto}.notice{background:#211f19;border:1px solid #66552d;color:#eee5cf;padding:12px;border-radius:13px;font-size:13px;line-height:1.7;margin-bottom:16px}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);padding:14px 15px;border-radius:13px;color:white;font:inherit;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font-size:18px;margin:0}.count{color:var(--muted);font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.cat{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:15px 12px;border-radius:14px;text-align:right;font:inherit;cursor:pointer}.cat b{display:block;color:var(--gold2);font-size:15px;margin-bottom:4px}.cat span{color:var(--muted);font-size:12px}.cat.active{border-color:var(--gold);background:#302a1c}
+.list{display:grid;gap:10px}.empty{color:var(--muted);background:var(--panel);border:1px dashed #514323;border-radius:14px;padding:20px;text-align:center;line-height:1.8}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.service-top{display:flex;justify-content:space-between;gap:8px}.service h3{margin:0 0 6px;font-size:16px}.pill{color:var(--gold2);background:#40351f;border-radius:20px;padding:4px 9px;font-size:11px;white-space:nowrap}.desc{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0}.meta{color:#d5cdbb;font-size:12px}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:11px;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--gold);color:#17130a}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.addbox{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.addbox h2{margin:0 0 6px;font-size:18px}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 14px}
+label{display:block;font-size:13px;color:#e7ddc8;margin:11px 0 6px}input,textarea,select{width:100%;background:#111;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit}textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+footer{text-align:center;color:#9eafa3;font-size:11px;padding:25px 15px 35px}
+@media(max-width:420px){.tag{display:none}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div style="display:flex;gap:12px;align-items:center"><div class="logo">DZ</div><div><h1>خدمتي DZ</h1><p class="sub">دليلك إلى الخدمات والمحلات في بلديتك</p></div></div><span class="tag">دليل الخدمات</span></div>
+</div></header>
+<main>
+ <div class="notice">خدمتي DZ يجمع لك الخدمات والمحلات والحرفيين والنقل وفرص العمل في مكان واحد. نسخة تجريبية محلية.</div>
+ <input id="search" class="search" placeholder="ابحث عن كهربائي، ميكانيكي، محل..." aria-label="بحث">
+ <div class="section-head"><h2>الأقسام</h2><span class="count">اختر نوع الخدمة</span></div>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="الكل"><b>كل الخدمات</b><span>عرض جميع الأنشطة</span></button>
+  <button class="cat" data-cat="حرف وخدمات"><b>🔧 حرف وخدمات</b><span>كهربائي، سباك، نجار...</span></button>
+  <button class="cat" data-cat="محلات تجارية"><b>🏪 محلات تجارية</b><span>مواد غذائية، ملابس...</span></button>
+  <button class="cat" data-cat="نقل وتوصيل"><b>🚗 نقل وتوصيل</b><span>نقل، سيارات، توصيل</span></button>
+  <button class="cat" data-cat="فرص عمل"><b>💼 فرص عمل</b><span>إعلانات وعروض عمل</span></button>
+  <button class="cat" data-cat="أخرى"><b>🤝 خدمات أخرى</b><span>خدمات متنوعة</span></button>
+ </div>
+ <div class="section-head"><h2>دليل الخدمات</h2><span class="count" id="resultCount">0 خدمة</span></div>
+ <div class="list" id="services"></div>
+
+ <section class="addbox">
+  <h2>أضف خدمة أو نشاطاً</h2>
+  <p class="hint">املأ البيانات لتظهر في قائمة هذا الجهاز. لا تُدخل بيانات شخص آخر دون موافقته.</p>
+  <form id="serviceForm">
+   <div class="formgrid">
+    <div><label for="name">اسم صاحب الخدمة *</label><input id="name" required maxlength="60" placeholder="مثلاً: أحمد"></div>
+    <div><label for="business">اسم النشاط *</label><input id="business" required maxlength="70" placeholder="مثلاً: كهرباء المنازل"></div>
+    <div><label for="category">القسم *</label><select id="category" required><option value="حرف وخدمات">حرف وخدمات</option><option value="محلات تجارية">محلات تجارية</option><option value="نقل وتوصيل">نقل وتوصيل</option><option value="فرص عمل">فرص عمل</option><option value="أخرى">أخرى</option></select></div>
+    <div><label for="phone">رقم الهاتف *</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="05 أو 06 أو 07"></div>
+    <div class="full"><label for="area">الحي أو المنطقة</label><input id="area" maxlength="60" placeholder="داخل بلدية الحجيرة"></div>
+    <div class="full"><label for="description">وصف مختصر</label><textarea id="description" maxlength="250" placeholder="ما الخدمة التي تقدمها؟"></textarea></div>
+   </div>
+   <div class="form-actions"><button class="btn primary" type="submit">حفظ الخدمة على هذا الهاتف</button><button class="btn secondary" type="reset">مسح الحقول</button></div>
+  </form>
+ </section>
+</main>
+<footer>خدمتي DZ · دليل محلي تجريبي<br>البيانات محفوظة محلياً على هذا الجهاز فقط، وليست منشورة للآخرين.</footer>
+<script>
+const KEY='khedmati_dz_services_v1';
+let services=[];try{services=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){services=[]}
+let selected='الكل';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(services))}
+function norm(s){return (s||'').toString().toLowerCase().trim()}
+function render(){
+ const q=norm($('search').value);
+ const filtered=services.filter(s=>(selected==='الكل'||s.category===selected)&&[s.name,s.business,s.category,s.area,s.description].some(v=>norm(v).includes(q)));
+ $('resultCount').textContent=filtered.length+' خدمة';
+ $('services').innerHTML='';
+ if(!filtered.length){$('services').innerHTML='<div class="empty">لا توجد خدمات مسجلة في هذا القسم حالياً.<br>يمكنك إضافة أول خدمة باستعمال الاستمارة أدناه.</div>';return}
+ filtered.forEach(s=>{
+  const card=document.createElement('article');card.className='service';
+  const top=document.createElement('div');top.className='service-top';
+  const title=document.createElement('div');const h=document.createElement('h3');h.textContent=s.business;const who=document.createElement('div');who.className='meta';who.textContent='صاحب الخدمة: '+s.name;title.append(h,who);
+  const pill=document.createElement('span');pill.className='pill';pill.textContent=s.category;top.append(title,pill);card.append(top);
+  if(s.description){const d=document.createElement('p');d.className='desc';d.textContent=s.description;card.append(d)}
+  const meta=document.createElement('div');meta.className='meta';meta.textContent='المنطقة: '+(s.area||'الحجيرة');card.append(meta);
+  const actions=document.createElement('div');actions.className='actions';
+  const call=document.createElement('a');call.className='btn primary';call.textContent='اتصال';call.href='tel:'+s.phone;call.style.textDecoration='none';
+  const wa=document.createElement('a');wa.className='btn secondary';wa.textContent='واتساب';let digits=s.phone.replace(/\D/g,'');if(digits.startsWith('0'))digits='213'+digits.slice(1);wa.href='https://wa.me/'+digits;wa.target='_blank';wa.rel='noopener';wa.style.textDecoration='none';
+  actions.append(call,wa);card.append(actions);$('services').append(card);
+ });
+}
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('search').addEventListener('input',render);
+$('serviceForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const s={name:$('name').value.trim(),business:$('business').value.trim(),category:$('category').value,phone:$('phone').value.trim(),area:$('area').value.trim(),description:$('description').value.trim()};
+ if(!s.name||!s.business||!s.phone)return;
+ services.unshift(s);save();e.target.reset();selected='الكل';document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat==='الكل'));render();alert('تم حفظ الخدمة على هذا الهاتف. لن تظهر على هواتف الآخرين حتى ننشر التطبيق ونربطه بقاعدة بيانات مشتركة.');
+});
+
+render();
+</script>
+</body>
+</html>
